@@ -1,0 +1,16 @@
+// firestore.rules
+// ============================================================
+// REGRAS DE SEGURANÇA DO FIRESTORE
+// Cole no Firebase Console > Firestore > Rules
+// ============================================================
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Permite leitura e escrita na coleção 'lojas'
+    // (autenticação real pode ser adicionada com Firebase Auth)
+    match /lojas/{lojaId} {
+      allow read, write: if true;
+    }
+  }
+}
